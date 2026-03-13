@@ -1,0 +1,47 @@
+{
+  "filingStatus": "Married Filing Jointly",
+  "state": "California",
+  "w2s": [
+    {
+      "employerName": "Acme Corp",
+      "grossWages": 120000,
+      "federalTaxWithheld": 18000,
+      "stateTaxWithheld": 6000,
+      "socialSecurityWages": 120000,
+      "medicareWages": 120000
+    }
+  ],
+  "form1099s": [
+    { "type": "1099-INT", "payerName": "First National Bank", "amount": 1500 },
+    { "type": "1099-DIV", "payerName": "Vanguard", "amount": 3200 }
+  ],
+  "form1099Bs": [
+    {
+      "description": "AAPL shares",
+      "dateAcquired": "2022-03-15",
+      "dateSold": "2025-09-20",
+      "proceeds": 15000,
+      "costBasis": 10000,
+      "holdingPeriod": "long-term"
+    }
+  ],
+  "form1098s": [
+    {
+      "lenderName": "Wells Fargo",
+      "mortgageInterestReceived": 12000,
+      "outstandingMortgagePrincipal": 450000,
+      "loanOriginationDate": "2020-06-01",
+      "refundOfOverpaidInterest": 0
+    }
+  ],
+  "carLoanInterest": [],
+  "rentalProperties": [],
+  "charitableContributions": [
+    { "organizationName": "Red Cross", "amount": 2500, "donationType": "cash" }
+  ],
+  "credits": [
+    { "name": "Child Tax Credit", "amount": 4000, "refundable": true }
+  ],
+  "estimatedFederalPayments": 0,
+  "estimatedStatePayments": 0
+}

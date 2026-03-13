@@ -1,0 +1,48 @@
+{
+  "name": "sample-tax-return-calculator",
+  "version": "0.1.0",
+  "description": "A TypeScript library for estimating US federal and state income tax, built with Kiro using spec-driven development and property-based testing",
+  "license": "MIT",
+  "keywords": [
+    "tax",
+    "calculator",
+    "tax-return",
+    "irs",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chezsal12/sample-tax-return-calculator.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"module\"}' > dist/esm/package.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "prepublishOnly": "bun run test && bun run build",
+    "preversion": "bun run test"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.1",
+    "fast-check": "^4.1.1"
+  }
+}

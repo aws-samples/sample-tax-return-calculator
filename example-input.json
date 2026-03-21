@@ -1,47 +1,123 @@
 {
   "filingStatus": "Married Filing Jointly",
   "state": "California",
+
   "w2s": [
     {
       "employerName": "Acme Corp",
-      "grossWages": 120000,
-      "federalTaxWithheld": 18000,
-      "stateTaxWithheld": 6000,
-      "socialSecurityWages": 120000,
-      "medicareWages": 120000
+      "grossWages": 95000,
+      "federalTaxWithheld": 14000,
+      "stateTaxWithheld": 4800,
+      "socialSecurityWages": 95000,
+      "medicareWages": 95000
+    },
+    {
+      "employerName": "Beta Inc",
+      "grossWages": 72000,
+      "federalTaxWithheld": 10500,
+      "stateTaxWithheld": 3600,
+      "socialSecurityWages": 72000,
+      "medicareWages": 72000
     }
   ],
+
   "form1099s": [
-    { "type": "1099-INT", "payerName": "First National Bank", "amount": 1500 },
-    { "type": "1099-DIV", "payerName": "Vanguard", "amount": 3200 }
+    { "type": "1099-INT", "payerName": "First National Bank", "amount": 1200 },
+    { "type": "1099-INT", "payerName": "Online Savings Co", "amount": 850 },
+    { "type": "1099-DIV", "payerName": "Vanguard Total Market", "amount": 2400 },
+    { "type": "1099-NEC", "payerName": "Freelance Client LLC", "amount": 8500 }
   ],
+
   "form1099Bs": [
     {
-      "description": "AAPL shares",
-      "dateAcquired": "2022-03-15",
-      "dateSold": "2025-09-20",
-      "proceeds": 15000,
-      "costBasis": 10000,
+      "description": "AAPL - 50 shares",
+      "dateAcquired": "2022-01-15",
+      "dateSold": "2025-06-20",
+      "proceeds": 12500,
+      "costBasis": 8000,
       "holdingPeriod": "long-term"
+    },
+    {
+      "description": "TSLA - 20 shares",
+      "dateAcquired": "2025-02-01",
+      "dateSold": "2025-08-15",
+      "proceeds": 5200,
+      "costBasis": 6000,
+      "holdingPeriod": "short-term"
     }
   ],
+
   "form1098s": [
     {
-      "lenderName": "Wells Fargo",
-      "mortgageInterestReceived": 12000,
-      "outstandingMortgagePrincipal": 450000,
-      "loanOriginationDate": "2020-06-01",
+      "lenderName": "Wells Fargo Home Mortgage",
+      "mortgageInterestReceived": 14200,
+      "outstandingMortgagePrincipal": 520000,
+      "loanOriginationDate": "2020-03-15",
       "refundOfOverpaidInterest": 0
     }
   ],
+
   "carLoanInterest": [],
-  "rentalProperties": [],
+
+  "rentalProperties": [
+    {
+      "propertyName": "123 Oak Street Rental",
+      "grossRentalIncome": 24000,
+      "mortgageInterest": 6500,
+      "propertyTaxes": 3200,
+      "insurance": 1800,
+      "repairs": 2100,
+      "maintenance": 900,
+      "depreciation": 4500,
+      "propertyManagementFees": 2400,
+      "costBasis": 280000
+    }
+  ],
+
+  "smallBusiness": {
+    "businessName": "Side Consulting LLC",
+    "grossRevenue": 8500,
+    "expenses": {
+      "advertising": 200,
+      "carAndTruck": 0,
+      "contractLabor": 0,
+      "insurance": 0,
+      "legalAndProfessional": 150,
+      "officeExpenses": 300,
+      "rentOrLease": 0,
+      "supplies": 100,
+      "taxesAndLicenses": 50,
+      "travel": 0,
+      "meals": 400,
+      "utilities": 0,
+      "other": 0
+    }
+  },
+
+  "homeOffice": {
+    "totalHomeSquareFootage": 2000,
+    "dedicatedOfficeSquareFootage": 150,
+    "method": "simplified"
+  },
+
   "charitableContributions": [
-    { "organizationName": "Red Cross", "amount": 2500, "donationType": "cash" }
+    { "organizationName": "United Way", "amount": 3000, "donationType": "cash" },
+    { "organizationName": "Local Food Bank", "amount": 500, "donationType": "cash" },
+    { "organizationName": "Habitat for Humanity", "amount": 1200, "donationType": "property" }
   ],
+
+  "itemizedDeductions": {
+    "mortgageInterest": 0,
+    "saltTaxes": 12500,
+    "medicalExpenses": 4200,
+    "otherDeductions": 0
+  },
+
   "credits": [
-    { "name": "Child Tax Credit", "amount": 4000, "refundable": true }
+    { "name": "Child Tax Credit", "amount": 4000, "refundable": true },
+    { "name": "Child and Dependent Care Credit", "amount": 1200, "refundable": false }
   ],
-  "estimatedFederalPayments": 0,
-  "estimatedStatePayments": 0
+
+  "estimatedFederalPayments": 2000,
+  "estimatedStatePayments": 500
 }

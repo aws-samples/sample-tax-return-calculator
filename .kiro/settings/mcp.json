@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tax-calculator": {
+      "command": "npx",
+      "args": ["tsx", "mcp-server.ts"],
+      "disabled": false,
+      "autoApprove": ["calculate_tax", "compare_filing_statuses", "estimate_refund"]
+    }
+  }
+}

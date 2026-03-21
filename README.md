@@ -111,6 +111,147 @@ States use full names (e.g., `"California"`, `"New York"`, `"Texas"`).
 
 **Graduated tax:** Alabama, Arkansas, California, Connecticut, Delaware, District of Columbia, Hawaii, Kansas, Louisiana, Maine, Maryland, Minnesota, Missouri, Montana, Nebraska, New Jersey, New York, Oregon, Rhode Island, South Carolina, Vermont, Virginia, West Virginia, Wisconsin
 
+## Deployment Examples
+
+The library is pure TypeScript with zero runtime dependencies, so it runs anywhere JavaScript runs.
+
+### Express REST API
+
+```typescript
+import express from 'express';
+import { parseInput, calculateTax, generateReport } from 'sample-tax-return-calculator';
+
+const app = express();
+app.use(express.json());
+
+app.post('/api/calculate', (req, res) => {
+  const result = parseInput(req.body);
+  if (!result.ok) return res.status(400).json({ errors: result.errors });
+
+  const taxResult = calculateTax(result.value);
+  const report = generateReport(taxResult);
+  res.json({ result: taxResult, report });
+});
+
+app.listen(3000, () => console.log('Tax API running on :3000'));
+```
+
+### AWS Lambda
+
+```typescript
+import { parseInput, calculateTax, generateReport } from 'sample-tax-return-calculator';
+
+export const handler = async (event: any) => {
+  const body = JSON.parse(event.body);
+  const result = parseInput(body);
+
+  if (!result.ok) {
+    return { statusCode: 400, body: JSON.stringify({ errors: result.errors }) };
+  }
+
+  const taxResult = calculateTax(result.value);
+  const report = generateReport(taxResult);
+
+  return {
+    statusCode: 200,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ result: taxResult, report }),
+  };
+};
+```
+
+Bundle with esbuild or similar and deploy behind API Gateway. Pure computation with no I/O means fast cold starts.
+
+### Next.js API Route
+
+```typescript
+// app/api/tax/route.ts (Next.js App Router)
+import { NextRequest, NextResponse } from 'next/server';
+import { parseInput, calculateTax, generateReport } from 'sample-tax-return-calculator';
+
+export async function POST(req: NextRequest) {
+  const body = await req.json();
+  const result = parseInput(body);
+
+  if (!result.ok) return NextResponse.json({ errors: result.errors }, { status: 400 });
+
+  const taxResult = calculateTax(result.value);
+  const report = generateReport(taxResult);
+  return NextResponse.json({ result: taxResult, report });
+}
+```
+
+### CLI Tool
+
+```typescript
+#!/usr/bin/env node
+import { readFileSync } from 'fs';
+import { parseInput, calculateTax, generateReport } from 'sample-tax-return-calculator';
+
+const file = process.argv[2];
+if (!file) { console.error('Usage: tax-calc <input.json>'); process.exit(1); }
+
+const raw = JSON.parse(readFileSync(file, 'utf-8'));
+const result = parseInput(raw);
+
+if (!result.ok) { console.error('Validation errors:', result.errors); process.exit(1); }
+
+const taxResult = calculateTax(result.value);
+const report = generateReport(taxResult);
+report.sections.forEach(s => {
+  console.log(`\n=== ${s.title} ===`);
+  s.lines.forEach(l => console.log(`  ${l.label}: ${l.value}`));
+});
+```
+
+Add a `"bin"` field to `package.json` to make it a standalone CLI.
+
+### React / Browser (Client-Side)
+
+Since the library has zero dependencies, it runs directly in the browser:
+
+```tsx
+import { parseInput, calculateTax, generateReport } from 'sample-tax-return-calculator';
+
+function TaxForm() {
+  const [report, setReport] = useState(null);
+
+  const onSubmit = (formData: any) => {
+    const result = parseInput(formData);
+    if (!result.ok) { /* show validation errors */ return; }
+
+    const taxResult = calculateTax(result.value);
+    setReport(generateReport(taxResult));
+  };
+
+  return (
+    <div>
+      {/* form fields */}
+      {report && report.sections.map(s => (
+        <section key={s.title}>
+          <h2>{s.title}</h2>
+          {s.lines.map(l => <p key={l.label}>{l.label}: {l.value}</p>)}
+        </section>
+      ))}
+    </div>
+  );
+}
+```
+
+### MCP Server (AI Agent Integration)
+
+The repo includes `mcp-server.ts`, a [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes the calculator as tools for AI agents (e.g., Kiro, Claude Desktop). It provides three tools:
+
+- `calculate_tax` — full tax calculation with formatted report
+- `compare_filing_statuses` — compare outcomes across all five filing statuses
+- `estimate_refund` — quick refund/owed summary
+
+To use with Kiro, the MCP config is already set up at `.kiro/settings/mcp.json`. For other MCP clients, run:
+
+```bash
+npx tsx mcp-server.ts
+```
+
 ## Development
 
 ```bash

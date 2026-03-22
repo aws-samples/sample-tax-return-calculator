@@ -22,13 +22,31 @@ A TypeScript library for estimating US federal and state income tax, built with 
 - Refund/amount owed calculation
 - Formatted tax report generation
 
+## Prerequisites
+
+- Node.js 18+ (or Bun 1.0+)
+- npm, yarn, or pnpm
+
 ## Installation
 
+This package is not published to the npm registry. Install it directly from GitHub:
+
 ```bash
-npm install sample-tax-return-calculator
+# From GitHub (requires the repo to be public or you to have access)
+npm install github:chezsal12/sample-tax-return-calculator
+
+# Or clone locally and install
+git clone https://github.com/chezsal12/sample-tax-return-calculator.git
+cd sample-tax-return-calculator
+npm install
+npm run build
 ```
 
+> **Note:** If the package is later published to npm, you would install with `npm install sample-tax-return-calculator` instead.
+
 ## Quick Start
+
+> **Assumes:** You have installed the library using one of the methods above. If you installed from GitHub, the import path is `sample-tax-return-calculator`. If you cloned locally, use a relative path like `./dist/esm/index.js` or set up a local link with `npm link`.
 
 ```typescript
 import { parseInput, calculateTax, generateReport } from 'sample-tax-return-calculator';
@@ -72,6 +90,12 @@ for (const section of report.sections) {
 }
 ```
 
+You can also run the included demo script against the example input:
+
+```bash
+npx tsx demo.ts
+```
+
 ## API
 
 The library exports four functions and all TypeScript types:
@@ -113,9 +137,11 @@ States use full names (e.g., `"California"`, `"New York"`, `"Texas"`).
 
 ## Deployment Examples
 
-The library is pure TypeScript with zero runtime dependencies, so it runs anywhere JavaScript runs.
+The library is pure TypeScript with zero runtime dependencies, so it runs anywhere JavaScript runs. All examples below assume you have installed the library per the [Installation](#installation) section above and have run `npm run build` to produce the `dist/` output.
 
 ### Express REST API
+
+> **Requires:** Node.js 18+, `express` (`npm install express`), and `sample-tax-return-calculator` installed.
 
 ```typescript
 import express from 'express';
@@ -136,7 +162,11 @@ app.post('/api/calculate', (req, res) => {
 app.listen(3000, () => console.log('Tax API running on :3000'));
 ```
 
+Start with `npx tsx server.ts` (or compile and run with `node`).
+
 ### AWS Lambda
+
+> **Requires:** An AWS account, AWS CLI or SAM CLI configured, and a bundler like esbuild. The Lambda function should be deployed behind API Gateway (HTTP API or REST API) to receive HTTP requests.
 
 ```typescript
 import { parseInput, calculateTax, generateReport } from 'sample-tax-return-calculator';
@@ -160,9 +190,11 @@ export const handler = async (event: any) => {
 };
 ```
 
-Bundle with esbuild or similar and deploy behind API Gateway. Pure computation with no I/O means fast cold starts.
+Bundle with esbuild (`npx esbuild handler.ts --bundle --platform=node --outfile=dist/handler.js`), zip the output, and deploy to Lambda. Pure computation with no I/O means fast cold starts.
 
 ### Next.js API Route
+
+> **Requires:** A Next.js 13+ project using the App Router. Install the calculator in your Next.js project with `npm install github:chezsal12/sample-tax-return-calculator`.
 
 ```typescript
 // app/api/tax/route.ts (Next.js App Router)
@@ -181,10 +213,14 @@ export async function POST(req: NextRequest) {
 }
 ```
 
+Test locally with `npx next dev`, then POST to `http://localhost:3000/api/tax` with a JSON body.
+
 ### CLI Tool
 
+> **Requires:** Node.js 18+ and `tsx` (`npm install -g tsx`) or another TypeScript runner. Save the script below as `tax-calc.ts`.
+
 ```typescript
-#!/usr/bin/env node
+#!/usr/bin/env npx tsx
 import { readFileSync } from 'fs';
 import { parseInput, calculateTax, generateReport } from 'sample-tax-return-calculator';
 
@@ -204,20 +240,21 @@ report.sections.forEach(s => {
 });
 ```
 
-Add a `"bin"` field to `package.json` to make it a standalone CLI.
+Run with `npx tsx tax-calc.ts example-input.json`. To make it a global command, add a `"bin"` field to `package.json` and run `npm link`.
 
 ### React / Browser (Client-Side)
 
-Since the library has zero dependencies, it runs directly in the browser:
+> **Requires:** A React 18+ project with a bundler (Vite, webpack, etc.). Install the calculator with `npm install github:chezsal12/sample-tax-return-calculator`. Since the library has zero runtime dependencies, it bundles cleanly for the browser with no polyfills needed.
 
 ```tsx
+import { useState } from 'react';
 import { parseInput, calculateTax, generateReport } from 'sample-tax-return-calculator';
 
 function TaxForm() {
   const [report, setReport] = useState(null);
 
   const onSubmit = (formData: any) => {
-    const result = parseInput(formData);
+    const result = parseInput(JSON.stringify(formData));
     if (!result.ok) { /* show validation errors */ return; }
 
     const taxResult = calculateTax(result.value);
@@ -238,7 +275,11 @@ function TaxForm() {
 }
 ```
 
+All computation runs client-side — no server needed.
+
 ### MCP Server (AI Agent Integration)
+
+> **Requires:** Node.js 18+, `tsx` (`npm install -D tsx`), and the MCP SDK dependencies (`npm install @modelcontextprotocol/sdk zod`). These are already included in this repo's `package.json`.
 
 The repo includes `mcp-server.ts`, a [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes the calculator as tools for AI agents (e.g., Kiro, Claude Desktop). It provides three tools:
 
@@ -246,11 +287,22 @@ The repo includes `mcp-server.ts`, a [Model Context Protocol](https://modelconte
 - `compare_filing_statuses` — compare outcomes across all five filing statuses
 - `estimate_refund` — quick refund/owed summary
 
-To use with Kiro, the MCP config is already set up at `.kiro/settings/mcp.json`. For other MCP clients, run:
+**Using with Kiro:** The MCP config is already set up at `.kiro/settings/mcp.json`. Open the project in Kiro and the server connects automatically. You can then ask the agent to calculate taxes in natural language.
 
-```bash
-npx tsx mcp-server.ts
+**Using with other MCP clients (e.g., Claude Desktop):** Add this to your MCP client config:
+
+```json
+{
+  "mcpServers": {
+    "tax-calculator": {
+      "command": "npx",
+      "args": ["tsx", "/absolute/path/to/mcp-server.ts"]
+    }
+  }
+}
 ```
+
+Replace `/absolute/path/to/` with the actual path to your cloned repo.
 
 ## Development
 

@@ -29,7 +29,7 @@ describe('package.json metadata', () => {
   it('has a repository field', () => {
     expect(pkg.repository).toEqual({
       type: 'git',
-      url: 'https://github.com/chezsal12/sample-tax-return-calculator.git',
+      url: 'https://github.com/aws-samples/sample-tax-return-calculator.git',
     });
   });
 });

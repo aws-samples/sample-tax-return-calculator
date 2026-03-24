@@ -33,10 +33,10 @@ This package is not published to the npm registry. Install it directly from GitH
 
 ```bash
 # From GitHub (requires the repo to be public or you to have access)
-npm install github:chezsal12/sample-tax-return-calculator
+npm install github:aws-samples/sample-tax-return-calculator
 
 # Or clone locally and install
-git clone https://github.com/chezsal12/sample-tax-return-calculator.git
+git clone https://github.com/aws-samples/sample-tax-return-calculator.git
 cd sample-tax-return-calculator
 npm install
 npm run build
@@ -194,7 +194,7 @@ Bundle with esbuild (`npx esbuild handler.ts --bundle --platform=node --outfile=
 
 ### Next.js API Route
 
-> **Requires:** A Next.js 13+ project using the App Router. Install the calculator in your Next.js project with `npm install github:chezsal12/sample-tax-return-calculator`.
+> **Requires:** A Next.js 13+ project using the App Router. Install the calculator in your Next.js project with `npm install github:aws-samples/sample-tax-return-calculator`.
 
 ```typescript
 // app/api/tax/route.ts (Next.js App Router)
@@ -244,7 +244,7 @@ Run with `npx tsx tax-calc.ts example-input.json`. To make it a global command, 
 
 ### React / Browser (Client-Side)
 
-> **Requires:** A React 18+ project with a bundler (Vite, webpack, etc.). Install the calculator with `npm install github:chezsal12/sample-tax-return-calculator`. Since the library has zero runtime dependencies, it bundles cleanly for the browser with no polyfills needed.
+> **Requires:** A React 18+ project with a bundler (Vite, webpack, etc.). Install the calculator with `npm install github:aws-samples/sample-tax-return-calculator`. Since the library has zero runtime dependencies, it bundles cleanly for the browser with no polyfills needed.
 
 ```tsx
 import { useState } from 'react';
